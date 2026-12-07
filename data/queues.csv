@@ -1,0 +1,6 @@
+queue_id,queue_name,direction,sla_target_sec,sla_target_pct
+1,Billing,Inbound,20,80
+2,Tech Support,Inbound,30,80
+3,Sales,Inbound,20,80
+4,Telemedicine Rx,Inbound,30,75
+5,Outbound Follow-up,Outbound,0,0
