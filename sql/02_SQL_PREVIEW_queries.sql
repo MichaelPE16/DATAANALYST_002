@@ -26,3 +26,6 @@ SELECT a.agent_name, a.team,
 FROM calls c JOIN agents a USING (agent_id)
 WHERE c.disposition IN ('Handled','Transferred') AND c.direction = 'Inbound'
 GROUP BY a.agent_id, a.agent_name, a.team;
+
+
+

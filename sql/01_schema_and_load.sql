@@ -33,20 +33,20 @@ CREATE TABLE agent_states (
 CREATE TABLE qa_scores (
   qa_id INT PRIMARY KEY, call_id INT, agent_id INT, evaluator VARCHAR(20), qa_score INT);
 
-LOAD DATA LOCAL INFILE 'C:/path/to/data/queues.csv' INTO TABLE queues
+LOAD DATA LOCAL INFILE 'C:\Users\Mike\Desktop\TODO\Practicas\data/queues.csv' INTO TABLE queues
   FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 ROWS;
-LOAD DATA LOCAL INFILE 'C:/path/to/data/agents.csv' INTO TABLE agents
+LOAD DATA LOCAL INFILE 'C:\Users\Mike\Desktop\TODO\Practicas\data/agents.csv' INTO TABLE agents
   FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 ROWS;
-LOAD DATA LOCAL INFILE 'C:/path/to/data/calls_five9.csv' INTO TABLE calls
+LOAD DATA LOCAL INFILE 'C:\Users\Mike\Desktop\TODO\Practicas\data/calls_five9.csv' INTO TABLE calls
   FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 ROWS
   (call_id, call_datetime, direction, queue_id, @agent, disposition, wait_sec, talk_sec, hold_sec, acw_sec,
    transferred, first_call_resolved, @csat)
   SET agent_id = NULLIF(@agent,''), csat_score = NULLIF(@csat,'');
-LOAD DATA LOCAL INFILE 'C:/path/to/data/schedule_attendance_wfm.csv' INTO TABLE schedule_attendance
+LOAD DATA LOCAL INFILE 'C:\Users\Mike\Desktop\TODO\Practicas\data/schedule_attendance_wfm.csv' INTO TABLE schedule_attendance
   FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 ROWS;
-LOAD DATA LOCAL INFILE 'C:/path/to/data/agent_states_wfm.csv' INTO TABLE agent_states
+LOAD DATA LOCAL INFILE 'C:\Users\Mike\Desktop\TODO\Practicas\data/agent_states_wfm.csv' INTO TABLE agent_states
   FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 ROWS;
-LOAD DATA LOCAL INFILE 'C:/path/to/data/qa_scores.csv' INTO TABLE qa_scores
+LOAD DATA LOCAL INFILE 'C:\Users\Mike\Desktop\TODO\Practicas\data/qa_scores.csv' INTO TABLE qa_scores
   FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 ROWS;
 
 -- Sanity check (expected: calls 64300, agents 30, queues 5, schedule 1950, states 1880, qa 1800)
